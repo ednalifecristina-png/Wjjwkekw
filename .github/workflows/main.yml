@@ -1,0 +1,220 @@
+--[[
+    RAFA HUB V2 - DEFINITIVE EDITION
+    Design: Estilo PX (Fiel aos prints)
+    Funcionalidades: Busca no ScriptBlox, Abas Funcionando e Toggles.
+--]]
+
+local HttpService = game:GetService("HttpService")
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local Sidebar = Instance.new("Frame")
+local ContentFrame = Instance.new("Frame")
+local TopBar = Instance.new("Frame")
+
+-- BOTÃO FLUTUANTE (LOGO PX)
+local ToggleButton = Instance.new("ImageButton")
+ToggleButton.Name = "RafaLogo"
+ToggleButton.Parent = ScreenGui
+ToggleButton.Position = UDim2.new(0.5, -25, 0, 10)
+ToggleButton.Size = UDim2.new(0, 50, 0, 50)
+ToggleButton.Image = "rbxassetid://1642346171" -- Foto do seu Avatar
+ToggleButton.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+ToggleButton.Active = true
+ToggleButton.Draggable = true
+Instance.new("UICorner", ToggleButton).CornerRadius = UDim.new(1, 0)
+
+ScreenGui.Parent = game.CoreGui
+ScreenGui.Name = "RafaHub_V2"
+ScreenGui.ResetOnSpawn = false
+
+-----------------------------------------------------------
+-- JANELA PRINCIPAL (PX DESIGN)
+-----------------------------------------------------------
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(15, 16, 18)
+MainFrame.Position = UDim2.new(0.5, -280, 0.5, -165)
+MainFrame.Size = UDim2.new(0, 560, 0, 330)
+MainFrame.Active = true
+MainFrame.Draggable = true
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 12)
+
+-- BARRA SUPERIOR (ABAS FLUTUANTES)
+TopBar.Parent = MainFrame
+TopBar.Size = UDim2.new(1, 0, 0, 40)
+TopBar.BackgroundTransparency = 1
+
+local TabPill = Instance.new("Frame", TopBar)
+TabPill.Size = UDim2.new(0, 200, 0, 30)
+TabPill.Position = UDim2.new(0.5, -100, 0, 5)
+TabPill.BackgroundColor3 = Color3.fromRGB(30, 32, 38)
+Instance.new("UICorner", TabPill).CornerRadius = UDim.new(1, 0)
+local Stroke = Instance.new("UIStroke", TabPill)
+Stroke.Color = Color3.fromRGB(150, 80, 255)
+Stroke.Thickness = 1.5
+
+local TabTitle = Instance.new("TextLabel", TabPill)
+TabTitle.Text = "💙 Rafa Hub V2"
+TabTitle.Size = UDim2.new(1, 0, 1, 0)
+TabTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+TabTitle.Font = Enum.Font.GothamBold
+TabTitle.BackgroundTransparency = 1
+TabTitle.TextSize = 14
+
+-----------------------------------------------------------
+-- SIDEBAR (BARRA LATERAL ARREDONDADA)
+-----------------------------------------------------------
+Sidebar.Parent = MainFrame
+Sidebar.BackgroundColor3 = Color3.fromRGB(25, 26, 30)
+Sidebar.Position = UDim2.new(0, 10, 0, 10)
+Sidebar.Size = UDim2.new(0, 55, 1, -20)
+Instance.new("UICorner", Sidebar).CornerRadius = UDim.new(0, 25)
+
+local function CreateNav(txt, pos, color)
+    local b = Instance.new("TextButton", Sidebar)
+    b.Size = UDim2.new(0, 40, 0, 40)
+    b.Position = pos
+    b.BackgroundColor3 = color or Color3.fromRGB(40, 42, 48)
+    b.Text = txt; b.TextColor3 = Color3.fromRGB(255, 255, 255); b.Font = Enum.Font.GothamBold; b.TextSize = 18
+    Instance.new("UICorner", b).CornerRadius = UDim.new(1, 0)
+    return b
+end
+
+local nHome = CreateNav("🏠", UDim2.new(0.15, 0, 0, 15), Color3.fromRGB(0, 150, 255))
+local nEditor = CreateNav("</>", UDim2.new(0.15, 0, 0, 65))
+local nCloud = CreateNav("🔍", UDim2.new(0.15, 0, 0, 115))
+local nSettings = CreateNav("⚙", UDim2.new(0.15, 0, 0, 165))
+local nClose = CreateNav("X", UDim2.new(0.15, 0, 1, -55), Color3.fromRGB(180, 40, 40))
+
+-----------------------------------------------------------
+-- CONTEÚDO DAS ABAS
+-----------------------------------------------------------
+ContentFrame.Parent = MainFrame
+ContentFrame.Position = UDim2.new(0, 75, 0, 45)
+ContentFrame.Size = UDim2.new(1, -90, 1, -60)
+ContentFrame.BackgroundTransparency = 1
+
+local function NewTab()
+    local f = Instance.new("Frame", ContentFrame)
+    f.Size = UDim2.new(1, 0, 1, 0); f.BackgroundTransparency = 1; f.Visible = false
+    return f
+end
+
+local hTab = NewTab(); hTab.Visible = true
+local eTab = NewTab()
+local cTab = NewTab()
+local sTab = NewTab()
+
+-- ABA HOME
+local Greet = Instance.new("TextLabel", hTab)
+Greet.Text = "Hello, Rafa User!"
+Greet.Size = UDim2.new(1, 0, 0, 30)
+Greet.TextColor3 = Color3.fromRGB(255, 255, 255)
+Greet.Font = Enum.Font.GothamBold; Greet.TextXAlignment = 0; Greet.BackgroundTransparency = 1; Greet.TextSize = 18
+
+-- ABA EDITOR
+local EdBox = Instance.new("TextBox", eTab)
+EdBox.Size = UDim2.new(1, 0, 1, -50)
+EdBox.BackgroundColor3 = Color3.fromRGB(12, 13, 15)
+EdBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+EdBox.Text = "-- Digite seu script aqui\nprint('Rafa Hub V2')"
+EdBox.MultiLine = true; EdBox.ClearTextOnFocus = false; EdBox.Font = Enum.Font.Code; EdBox.TextYAlignment = 0; EdBox.TextSize = 12
+Instance.new("UICorner", EdBox)
+
+local Actions = Instance.new("Frame", eTab)
+Actions.Position = UDim2.new(0.5, -100, 1, -45)
+Actions.Size = UDim2.new(0, 200, 0, 40)
+Actions.BackgroundColor3 = Color3.fromRGB(30, 32, 38)
+Instance.new("UICorner", Actions).CornerRadius = UDim.new(1, 0)
+
+local function ActionBtn(txt, x, color)
+    local b = Instance.new("TextButton", Actions)
+    b.Text = txt; b.Size = UDim2.new(0, 35, 0, 35); b.Position = UDim2.new(0, x, 0, 2)
+    b.BackgroundTransparency = 1; b.TextColor3 = color or Color3.fromRGB(255,255,255); b.TextSize = 18
+    return b
+end
+ActionBtn("🗑", 15, Color3.fromRGB(255,100,100)).MouseButton1Click:Connect(function() EdBox.Text = "" end)
+ActionBtn("▶", 150, Color3.fromRGB(0,255,150)).MouseButton1Click:Connect(function() loadstring(EdBox.Text)() end)
+
+-- ABA SCRIPTBLOX (LUPA)
+local Search = Instance.new("TextBox", cTab)
+Search.PlaceholderText = "Search scripts on ScriptBlox..."; Search.Size = UDim2.new(1, 0, 0, 35)
+Search.BackgroundColor3 = Color3.fromRGB(30, 32, 38); Search.TextColor3 = Color3.fromRGB(255,255,255)
+Instance.new("UICorner", Search)
+
+local Scroll = Instance.new("ScrollingFrame", cTab)
+Scroll.Position = UDim2.new(0, 0, 0, 45); Scroll.Size = UDim2.new(1, 0, 1, -45)
+Scroll.BackgroundTransparency = 1; Scroll.ScrollBarThickness = 2
+local Layout = Instance.new("UIListLayout", Scroll); Layout.Padding = UDim.new(0, 8)
+
+local function AddScript(title, gameName, code)
+    local card = Instance.new("Frame", Scroll)
+    card.Size = UDim2.new(1, -10, 0, 55); card.BackgroundColor3 = Color3.fromRGB(25, 26, 30)
+    Instance.new("UICorner", card)
+    
+    local t = Instance.new("TextLabel", card)
+    t.Text = " " .. title; t.Size = UDim2.new(1, -50, 0, 30); t.TextColor3 = Color3.fromRGB(0, 150, 255); t.Font = Enum.Font.GothamBold; t.BackgroundTransparency = 1; t.TextXAlignment = 0; t.TextSize = 14
+    
+    local g = Instance.new("TextLabel", card)
+    g.Text = " Game: " .. gameName; g.Position = UDim2.new(0,0,0,25); g.Size = UDim2.new(1,-50,0,25); g.TextColor3 = Color3.fromRGB(150,150,150); g.TextSize = 11; g.BackgroundTransparency = 1; g.TextXAlignment = 0
+    
+    local play = Instance.new("TextButton", card)
+    play.Text = "▶"; play.Size = UDim2.new(0, 35, 0, 35); play.Position = UDim2.new(1, -40, 0, 10); play.BackgroundColor3 = Color3.fromRGB(35, 36, 40); play.TextColor3 = Color3.fromRGB(0, 255, 150)
+    Instance.new("UICorner", play)
+    play.MouseButton1Click:Connect(function() loadstring(code)() end)
+    
+    Scroll.CanvasSize = UDim2.new(0, 0, 0, Layout.AbsoluteContentSize.Y + 10)
+end
+
+Search.FocusLost:Connect(function(enter)
+    if enter then
+        for _, v in pairs(Scroll:GetChildren()) do if v:IsA("Frame") then v:Destroy() end end
+        local url = "https://scriptblox.com/api/script/search?q=" .. HttpService:UrlEncode(Search.Text) .. "&mode=free&max=10"
+        local s, r = pcall(function() return game:HttpGet(url) end)
+        if s then
+            local data = HttpService:JSONDecode(r)
+            if data and data.result and data.result.scripts then
+                for _, script in pairs(data.result.scripts) do
+                    AddScript(script.title, script.game.name, script.script)
+                end
+            end
+        end
+    end
+end)
+
+-- ABA CONFIGURAÇÕES
+local function Toggle(name, y)
+    local l = Instance.new("TextLabel", sTab)
+    l.Text = name; l.Position = UDim2.new(0, 10, 0, y); l.Size = UDim2.new(1, -80, 0, 30); l.TextColor3 = Color3.fromRGB(255,255,255); l.TextXAlignment = 0; l.BackgroundTransparency = 1; l.Font = Enum.Font.Gotham
+    local t = Instance.new("TextButton", sTab)
+    t.Text = ""; t.Position = UDim2.new(1, -50, 0, y + 5); t.Size = UDim2.new(0, 40, 0, 20); t.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+    Instance.new("UICorner", t).CornerRadius = UDim.new(1, 0)
+    local state = false
+    t.MouseButton1Click:Connect(function()
+        state = not state
+        t.BackgroundColor3 = state and Color3.fromRGB(0, 150, 255) or Color3.fromRGB(50, 50, 50)
+    end)
+end
+Toggle("UI Transparency", 10)
+Toggle("Anti AFK", 50)
+Toggle("FPS Boost", 90)
+
+-----------------------------------------------------------
+-- LÓGICA DE NAVEGAÇÃO
+-----------------------------------------------------------
+local function ShowTab(t, b)
+    hTab.Visible = false; eTab.Visible = false; cTab.Visible = false; sTab.Visible = false
+    nHome.BackgroundColor3 = Color3.fromRGB(40, 42, 48)
+    nEditor.BackgroundColor3 = Color3.fromRGB(40, 42, 48)
+    nCloud.BackgroundColor3 = Color3.fromRGB(40, 42, 48)
+    nSettings.BackgroundColor3 = Color3.fromRGB(40, 42, 48)
+    t.Visible = true; b.BackgroundColor3 = Color3.fromRGB(0, 150, 255)
+end
+
+nHome.MouseButton1Click:Connect(function() ShowTab(hTab, nHome) end)
+nEditor.MouseButton1Click:Connect(function() ShowTab(eTab, nEditor) end)
+nCloud.MouseButton1Click:Connect(function() ShowTab(cTab, nCloud) end)
+nSettings.MouseButton1Click:Connect(function() ShowTab(sTab, nSettings) end)
+nClose.MouseButton1Click:Connect(function() ScreenGui:Destroy() end)
+ToggleButton.MouseButton1Click:Connect(function() MainFrame.Visible = not MainFrame.Visible end)
+
+print("Rafa Hub V2 - Definitive Edition Loaded!")
